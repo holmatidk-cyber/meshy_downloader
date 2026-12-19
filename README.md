@@ -1,2 +1,158 @@
-# meshy_downloader
-useful for downloading meshy glmb files!
+
+<div align="center">
+
+[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](./README.md)
+[![Türkçe](https://img.shields.io/badge/Dil-Türkçe-red?style=for-the-badge)](./README.tr.md)
+
+</div>
+
+---
+
+<div align="center">
+
+[![Install for Chrome](https://img.shields.io/badge/Install%20for-Chrome-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](CHROME_WEB_STORE_URL)
+[![Install for Firefox](https://img.shields.io/badge/Install%20for-Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/android/addon/meshy-downloader/)
+
+<br>
+
+[![License](https://img.shields.io/github/license/efebaykaraa/meshy_downloader?style=for-the-badge)](LICENSE)
+
+</div>
+
+
+---
+
+# 3D Downloader
+
+A WXT + Svelte browser extension that detects downloadable 3D models on supported AI model-generation websites and offers a one-click `.glb` download popup.
+
+3D Downloader currently supports:
+
+* `meshy.ai`
+* `tripo3d.ai`
+
+The extension started as a Meshy-only downloader, because apparently every website needs its own strange little way of serving models. It now uses a provider-based architecture so each supported website can have isolated detection, processing, and download behavior.
+
+## Supported Websites
+
+| Website             | Status      | Notes                                          |
+| ------------------- | ----------- | ---------------------------------------------- |
+| `meshy.ai`          | ✅ Supported | Existing Meshy detection and download behavior |
+| `tripo3d.ai`        | 🔬 Experimental | Detects valid Tripo3D `.glb` model requests    |
+
+## Browser Support
+
+| Browser | Status       |
+| ------- | ------------ |
+| Chrome  | ✅ Works      |
+| Firefox | ✅ Works      |
+| Safari  | ⚪ Not tested |
+
+## Requirements
+
+* Node.js 20+
+* pnpm
+
+## Install
+
+```bash
+pnpm install
+```
+
+## Install Prebuilt Extension
+
+Prebuilt versions of the extension are available on the [releases page](https://github.com/efebaykaraa/meshy_downloader/releases).
+
+Download the latest release and follow the instructions below to load the extension in your browser.
+
+### Chrome
+
+1. Extract the downloaded zip file.
+2. Open Chrome and go to `chrome://extensions`.
+3. Enable `Developer mode` in the top right.
+4. Click `Load unpacked`.
+5. Select the extracted folder, for example `3d-downloader-chrome`.
+
+### Firefox
+
+You can install the published version from the [Mozilla Add-ons page](https://addons.mozilla.org/en-US/android/addon/meshy-downloader/).
+
+For manual installation:
+
+1. Open Firefox and go to `about:debugging#/runtime/this-firefox`.
+2. Click `Load Temporary Add-on`.
+3. Select the compressed zip file you downloaded, for example `3d-downloader-<version>-firefox.zip`.
+
+## Build for Chrome
+
+```bash
+pnpm build
+```
+
+```text
+Chrome -> Settings -> Extensions -> Load unpacked -> Select `.output/chrome-mv3`
+```
+
+## Build for Firefox
+
+```bash
+pnpm build:firefox
+```
+
+```text
+Firefox -> about:debugging#/runtime/this-firefox -> Load Temporary Add-on -> Select `.output/firefox-mv3/manifest.json`
+```
+
+Firefox may show a WXT warning about `data_collection_permissions`. The extension still builds; the warning is related to Firefox extension store requirements.
+
+## Local Testing
+
+Run `pnpm check` to generate WXT types and check TypeScript, then run
+`pnpm build` (Chrome) or `pnpm build:firefox` (Firefox). Load the resulting
+extension using the browser instructions above.
+
+1. Open Meshy or Tripo3D and reload the page after loading the extension.
+2. Open the extension popup and confirm it recognizes the supported website.
+3. Open a model and wait for the download overlay to become ready.
+4. Download the model and open the `.glb` in a compatible viewer. Check geometry,
+   materials, and textures; check animation for an animated Meshy model.
+5. Switch to a different model and confirm the next download is the new model.
+6. Try the texture format settings and confirm they persist after reopening the popup.
+7. Open an unsupported website and confirm the popup offers to open a supported workspace.
+
+Check the page and extension background consoles for errors. Live model detection
+and downloads require a signed-in website session and must be tested in the browser.
+
+For distributable test packages, run `pnpm zip` and `pnpm zip:firefox`.
+The archives are written to `.output/`.
+
+## Dependencies
+
+Main model-processing dependencies:
+
+* `@gltf-transform/core`
+* `@gltf-transform/extensions`
+* `@gltf-transform/functions`
+* `meshoptimizer`
+
+## Troubleshooting
+
+* If anything goes wrong, reload the page and retry.
+* Make sure the model is visible or has been loaded by the website before trying to download it.
+* On Tripo3D, switch to the model you want before clicking download. The extension tracks the newest valid visible model request.
+* Debug logs are printed with the `[3D Downloader]` prefix in the page console.
+
+## Support
+
+If this extension helped you, consider starring the repository or leaving a review on Mozilla Add-ons.
+
+<div align="center">
+
+[![Star on GitHub](https://img.shields.io/badge/Star%20on-GitHub-181717?style=for-the-badge\&logo=github\&logoColor=white)](https://github.com/efebaykaraa/meshy_downloader/stargazers)
+[![Review on Mozilla](https://img.shields.io/badge/Review%20on-Mozilla-FF7139?style=for-the-badge\&logo=firefoxbrowser\&logoColor=white)](https://addons.mozilla.org/en-US/android/addon/meshy-downloader/reviews/)
+
+</div>
+
+<div align="center">
+<img width="512" height="512" alt="Please drop a star" src="https://github.com/user-attachments/assets/b0c81c23-ac7d-4206-b8b2-0c35edec0b89" />
+</div>
